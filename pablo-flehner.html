@@ -93,6 +93,20 @@
   .tile .watch { display: inline-block; margin-top: 10px; font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
   .tile .soon { display: inline-block; margin-top: 10px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 
+  /* Ventana para ver videos sin salir de la página */
+  button.watch { background: none; border: 0; border-bottom: 2px solid currentColor; color: inherit; cursor: pointer; font-family: var(--font); }
+  .video-modal {
+    position: fixed; inset: 0; z-index: 60; background: rgba(10,10,10,.94);
+    display: none; align-items: center; justify-content: center; padding: var(--pad);
+  }
+  .video-modal.open { display: flex; }
+  .video-modal .frame { position: relative; width: min(1200px, 100%); aspect-ratio: 16 / 9; background: #000; }
+  .video-modal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-modal .close-video {
+    position: absolute; top: 24px; right: var(--pad); background: none; border: 0; color: #fff; cursor: pointer;
+    font: 500 .85rem var(--font); letter-spacing: .1em; text-transform: uppercase;
+  }
+
   /* ---------- Manifiesto ---------- */
   .statement { padding-top: clamp(80px, 12vw, 160px); padding-bottom: clamp(80px, 12vw, 160px); }
   .statement p {
@@ -322,6 +336,11 @@
 
 <div class="toast" id="toast">Email copiado</div>
 
+<div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-label="Video">
+  <button class="close-video" type="button">Cerrar ✕</button>
+  <div class="frame" id="video-frame"></div>
+</div>
+
 <script>
 /* =====================================================================
    EDITÁ TU CONTENIDO ACÁ
@@ -454,6 +473,19 @@ $("#email-link").textContent = DATOS.email;
 $("#email-link").href = "mailto:" + DATOS.email;
 $("#year").textContent = new Date().getFullYear();
 
+/* Si el link es un video de Vimeo, se ve en una ventana dentro de la página */
+const vimeoPlayer = (url) => {
+  const m = String(url || "").match(/vimeo\.com\/(\d+)(?:\/([0-9a-f]+))?/);
+  return m ? `https://player.vimeo.com/video/${m[1]}?autoplay=1${m[2] ? "&h=" + m[2] : ""}` : "";
+};
+const watchHTML = (o) => {
+  if (!o.textoEnlace) return "";
+  if (!o.enlace) return `<span class="soon">${esc(o.textoEnlace)} · link pendiente</span>`;
+  const player = vimeoPlayer(o.enlace);
+  return player
+    ? `<button class="watch" type="button" data-video="${esc(player)}">▶ ${esc(o.textoEnlace)}</button>`
+    : `<a class="watch" href="${esc(o.enlace)}" target="_blank" rel="noopener">${esc(o.textoEnlace)} →</a>`;
+};
 const tileHTML = (o) => `
   <article class="tile reveal" tabindex="0">
     <div class="media">
@@ -461,7 +493,7 @@ const tileHTML = (o) => `
       <div class="over">
         <p>${esc(o.descripcion)}</p>
         <div class="who">${esc(o.lugar)}</div>
-        ${o.textoEnlace ? (o.enlace ? `<a class="watch" href="${esc(o.enlace)}" target="_blank" rel="noopener">${esc(o.textoEnlace)} →</a>` : `<span class="soon">${esc(o.textoEnlace)} · link pendiente</span>`) : ""}
+        ${watchHTML(o)}
       </div>
     </div>
     <div class="cap"><h3>${esc(o.titulo)}</h3><span>${esc(o.anio)} · ${esc(o.tipo)}</span></div>
@@ -518,6 +550,17 @@ async function copyEmail() {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
 }
 document.querySelectorAll(".copy-email").forEach((b) => b.addEventListener("click", copyEmail));
+
+/* Ventana de video */
+const modal = $("#video-modal"), frame = $("#video-frame");
+const openVideo = (src) => {
+  frame.innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+};
+const closeVideo = () => { frame.innerHTML = ""; modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
+document.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.video)));
+modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest(".close-video")) closeVideo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideo(); });
 
 /* Animación al hacer scroll */
 const io = new IntersectionObserver((entries) => {
