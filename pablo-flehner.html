@@ -296,6 +296,7 @@
   .contact { background: var(--black); color: #fff; padding-top: clamp(80px, 12vw, 160px); padding-bottom: clamp(60px, 8vw, 100px); }
   .contact h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(3.5rem, 13vw, 12rem); line-height: .85; letter-spacing: -.02em; }
   .contact .mail { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+  .contact .mail .lines { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .contact .mail a { font-weight: 500; font-size: clamp(1.3rem, 3vw, 2.2rem); border-bottom: 2px solid #fff; }
   .contact .foot {
     margin-top: clamp(70px, 10vw, 130px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
@@ -410,8 +411,10 @@
 <footer id="contacto" class="contact pad">
   <h2 class="reveal">Hablemos</h2>
   <div class="mail reveal">
-    <a id="email-link" href="#"></a>
-    <a id="wa-link" href="#" target="_blank" rel="noopener"></a>
+    <div class="lines">
+      <a id="email-link" href="#"></a>
+      <a id="wa-link" href="#" target="_blank" rel="noopener"></a>
+    </div>
     <button class="btn inv copy-email" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       Copiar email
@@ -628,7 +631,7 @@ else { $("#about-photo").remove(); $("#about-grid").classList.add("no-photo"); }
 
 $("#email-link").textContent = DATOS.email;
 $("#email-link").href = "mailto:" + DATOS.email;
-if (DATOS.whatsapp) { $("#wa-link").textContent = "WhatsApp " + DATOS.whatsapp; $("#wa-link").href = "https://wa.me/" + DATOS.whatsapp.replace(/\D/g, ""); }
+if (DATOS.whatsapp) { $("#wa-link").textContent = DATOS.whatsapp; $("#wa-link").href = "https://wa.me/" + DATOS.whatsapp.replace(/\D/g, ""); }
 else $("#wa-link").remove();
 $("#year").textContent = new Date().getFullYear();
 
