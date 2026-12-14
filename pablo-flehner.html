@@ -767,10 +767,22 @@ const openStory = (id) => {
   document.body.style.overflow = "hidden";
 };
 const closeStory = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
-document.querySelectorAll(".tile[data-story]").forEach((t) => t.addEventListener("click", (e) => {
-  if (e.target.closest("[data-video], a")) return;
-  openStory(t.dataset.story);
-}));
+/* La ficha se abre solo con un clic o toque intencional: si el dedo o el mouse
+   se movió (deslizar para bajar), si fue largo, o si la página se estaba moviendo, no se abre. */
+let lastScroll = 0, down = null;
+window.addEventListener("scroll", () => { lastScroll = Date.now(); }, { passive: true });
+document.querySelectorAll(".tile[data-story]").forEach((t) => {
+  t.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: Date.now(), y0: window.scrollY }; });
+  t.addEventListener("click", (e) => {
+    if (e.target.closest("[data-video], a")) return;
+    const d = down; down = null;
+    if (!d) return; // clic sin puntero real (p. ej. generado por un script): no abre
+    const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Math.abs(window.scrollY - d.y0) > 4;
+    if (moved || Date.now() - d.t > 700 || d.t - lastScroll < 250) return;
+    openStory(t.dataset.story);
+  });
+  t.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === t) openStory(t.dataset.story); });
+});
 $(".close-story").addEventListener("click", closeStory);
 document.querySelectorAll("[data-open-story]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openStory(a.dataset.openStory); }));
 window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("open")) closeStory(); }, true);
