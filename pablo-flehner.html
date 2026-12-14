@@ -280,6 +280,9 @@
   .timeline p { color: var(--grey); margin-top: 2px; }
 
   /* Texto corto debajo del título de una sección */
+  .cursos-frase { font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 5.6vw, 5rem); line-height: 1.1; letter-spacing: -.01em; max-width: 18ch; text-wrap: balance; margin: clamp(30px, 5vw, 60px) 0 clamp(28px, 4vw, 48px); }
+  .cursos-texto { font-weight: 500; font-size: clamp(1.15rem, 1.9vw, 1.55rem); line-height: 1.45; max-width: 44ch; margin-bottom: 28px; }
+  .cursos-texto p + p { margin-top: 1em; }
   .intro { font-weight: 500; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; max-width: 52ch; margin-bottom: 36px; }
   .timeline.sub-list { margin-top: 48px; border-top: 2px solid var(--black); }
 
@@ -415,6 +418,8 @@
 
 <section id="cursos" class="pad">
   <div class="label reveal"><b>Cursos</b><span>Para actores y directores</span></div>
+  <p class="cursos-frase reveal" id="cursos-frase"></p>
+  <div class="cursos-texto reveal" id="cursos-texto"></div>
   <p class="intro reveal" id="docencia"></p>
   <div class="courses" id="courses"></div>
 </section>
@@ -578,6 +583,11 @@ const DATOS = {
   cineExtra: [],
 
   // Texto corto arriba de los cursos
+  cursosFrase: "Enseñar es la forma en que hoy sigo aprendiendo.",
+  cursosTexto: [
+    "Por mi vida pasaron muchos maestros que despertaron mi vocación. Después de años de trabajo profesional, me animé a devolver algo de lo que recibí. Hace cuatro años doy cursos y talleres, y volver a estudiar para transmitir me obligó a entender lo que sabía de otra manera.",
+    "En mis clases trabajamos dos cosas que la profesión pide todos los días: pensamiento crítico para sostenerse frente a la adversidad, y una presencia alerta, con los sentidos afinados, para actuar y para dirigir.",
+  ],
   docencia: "Doy clases de actuación frente a cámara y dirección de actores en ENACC, Congo Films, La Puerta Abierta y Escuela Charlot.",
 
   // Página completa del curso Actuando para la cámara (se abre desde su tarjeta)
@@ -791,6 +801,8 @@ const tileHTML = (o, i, key) => {
 $("#works").innerHTML = DATOS.obras.map((o, i) => tileHTML(o, i, "t")).join("");
 $("#works").insertAdjacentHTML("beforeend", (DATOS.cine || []).map((o, i) => tileHTML(o, i, "c")).join(""));
 $("#docencia").textContent = DATOS.docencia || "";
+$("#cursos-frase").textContent = DATOS.cursosFrase || "";
+$("#cursos-texto").innerHTML = (DATOS.cursosTexto || []).map((t) => `<p>${esc(nb(t))}</p>`).join("");
 
 
 $("#courses").innerHTML = DATOS.cursos.map((c) => `
