@@ -58,7 +58,7 @@
   .hero { position: relative; height: 100vh; min-height: 560px; background: var(--black); overflow: hidden; }
   .hero .bg {
     position: absolute; inset: 0; background-size: cover; background-position: center;
-    filter: grayscale(1) contrast(1.1) brightness(.55);
+    filter: brightness(.68) saturate(1.05);
     transform: scale(1.06); animation: drift 14s ease-out forwards;
   }
   @keyframes drift { to { transform: scale(1); } }
@@ -90,9 +90,8 @@
   #films .tile:first-child .media img { object-position: center 8% !important; }
 
   /* Obras de teatro: una debajo de otra, cada una con su historia y fotos */
-  #works { grid-template-columns: 1fr; gap: clamp(60px, 8vw, 110px); }
-  #works .tile .media { aspect-ratio: 21 / 9; }
-  #works .tile .media img { object-position: center 30%; }
+  .tile[data-story] .media { cursor: pointer; }
+  .tile .open-story { margin-right: 18px; }
   .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); margin-top: 26px; align-items: start; }
   .story.solo { grid-template-columns: 1fr; }
   .story .text { font-size: 1.05rem; line-height: 1.6; max-width: 58ch; }
@@ -105,7 +104,21 @@
   .story.solo .pics { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); max-width: 900px; }
   .story.solo .pics.full { grid-template-columns: 1fr 2fr; max-width: 1100px; }
   @media (max-width: 760px) { .story.solo .pics.full { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } #works .tile .media { aspect-ratio: 3 / 2; } }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+
+  /* Panel que se abre con la historia de cada obra */
+  .story-panel {
+    position: fixed; inset: 0; z-index: 55; background: var(--white); overflow-y: auto;
+    transform: translateY(100%); transition: transform .45s cubic-bezier(.7,0,.2,1); visibility: hidden;
+  }
+  .story-panel.open { transform: none; visibility: visible; }
+  .story-panel .inner { max-width: 1200px; margin: 0 auto; padding: 90px var(--pad) 90px; }
+  .story-panel .close-story { position: fixed; top: 22px; right: var(--pad); z-index: 2; }
+  .story-panel h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6rem); line-height: .9; letter-spacing: -.01em; }
+  .story-panel .meta { margin: 14px 0 28px; color: var(--grey); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .story-panel .lead { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .story-panel .summary { margin-top: 26px; font-size: 1.1rem; max-width: 60ch; }
+  @media (max-width: 760px) { .story-panel .lead { aspect-ratio: 3 / 2; } }
 
   /* Enlace a video dentro de una obra */
   .tile .watch { display: inline-block; margin-top: 10px; font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
@@ -352,6 +365,11 @@
 
 <div class="toast" id="toast">Email copiado</div>
 
+<div class="story-panel" id="story-panel" aria-hidden="true" role="dialog" aria-label="Historia de la obra">
+  <button class="btn close-story" type="button">Cerrar ✕</button>
+  <div class="inner" id="story-inner"></div>
+</div>
+
 <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-label="Video">
   <div class="box">
     <button class="btn inv close-video" type="button">Cerrar video ✕</button>
@@ -524,21 +542,26 @@ const storyHTML = (o) => {
   const gal = pics.length ? `<div class="pics${o.galeriaCompleta ? " full" : ""}">${pics.map((g) => `<img src="${esc(g)}" alt="${esc(o.titulo)}">`).join("")}</div>` : "";
   return `<div class="story${text && gal ? "" : " solo"}">${text}${gal}</div>`;
 };
-const tileHTML = (o) => `
-  <article class="tile reveal" tabindex="0">
+const hasStory = (o) => String(o.historia || "").trim() || (o.galeria || []).length;
+const STORIES = {};
+const tileHTML = (o, i, key) => {
+  const id = key + i;
+  if (hasStory(o)) STORIES[id] = o;
+  return `
+  <article class="tile reveal" tabindex="0"${hasStory(o) ? ` data-story="${id}"` : ""}>
     <div class="media">
       ${o.imagen ? `<img src="${esc(o.imagen)}" alt="${esc(o.titulo)}"${o.posicionImagen ? ` style="object-position:${esc(o.posicionImagen)}"` : ""}>` : `<div class="solid">${esc(o.titulo)}</div>`}
       <div class="over">
         <p>${esc(o.descripcion)}</p>
         <div class="who">${esc(o.lugar)}</div>
-        ${watchHTML(o)}
+        ${hasStory(o) ? `<button class="watch open-story" type="button">Ver la historia +</button>` : ""}${watchHTML(o)}
       </div>
     </div>
     <div class="cap"><h3>${esc(o.titulo)}</h3><span>${esc(o.anio)} · ${esc(o.tipo)}</span></div>
-    ${storyHTML(o)}
   </article>`;
-$("#works").innerHTML = DATOS.obras.map(tileHTML).join("");
-$("#films").innerHTML = (DATOS.cine || []).map(tileHTML).join("");
+};
+$("#works").innerHTML = DATOS.obras.map((o, i) => tileHTML(o, i, "t")).join("");
+$("#films").innerHTML = (DATOS.cine || []).map((o, i) => tileHTML(o, i, "c")).join("");
 $("#docencia").textContent = DATOS.docencia || "";
 
 $("#cine-extra").innerHTML = (DATOS.cineExtra || []).map((t) => `
@@ -599,6 +622,29 @@ const closeVideo = () => { frame.innerHTML = ""; modal.classList.remove("open");
 document.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.video)));
 modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest(".close-video")) closeVideo(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideo(); });
+
+/* Panel con la historia de cada obra */
+const panel = $("#story-panel"), panelInner = $("#story-inner");
+const openStory = (id) => {
+  const o = STORIES[id]; if (!o) return;
+  panelInner.innerHTML = `
+    <h2>${esc(o.titulo)}</h2>
+    <div class="meta">${esc(o.anio)} · ${esc(o.tipo)}<br>${esc(o.lugar)}</div>
+    ${o.imagen ? `<img class="lead" src="${esc(o.imagen)}" alt="${esc(o.titulo)}"${o.posicionImagen ? ` style="object-position:${esc(o.posicionImagen)}"` : ""}>` : ""}
+    <p class="summary">${esc(o.descripcion)}</p>
+    ${storyHTML(o)}
+    <div style="margin-top:28px">${watchHTML(o)}</div>`;
+  panelInner.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.video)));
+  panel.scrollTop = 0; panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+};
+const closeStory = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+document.querySelectorAll(".tile[data-story]").forEach((t) => t.addEventListener("click", (e) => {
+  if (e.target.closest("[data-video], a")) return;
+  openStory(t.dataset.story);
+}));
+$(".close-story").addEventListener("click", closeStory);
+window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("open")) closeStory(); }, true);
 
 /* Animación al hacer scroll */
 const io = new IntersectionObserver((entries) => {
