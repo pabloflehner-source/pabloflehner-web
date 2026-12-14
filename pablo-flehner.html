@@ -36,8 +36,17 @@
   header.top {
     position: fixed; inset: 0 0 auto 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between;
-    height: 78px; color: #fff; mix-blend-mode: difference;
+    height: 78px; color: #fff;
+    /* Sobre la portada: degradado oscuro para que el menú se lea sobre la foto */
+    background: linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,0));
+    transition: background .3s, color .3s, box-shadow .3s;
   }
+  header.top .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
+  /* Al bajar de la portada: franja blanca con letras negras y aparece el nombre */
+  header.top.scrolled { background: rgba(255,255,255,.96); color: var(--black); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  header.top.scrolled .logo { opacity: 1; pointer-events: auto; }
+  header.top .menu a { text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  header.top.scrolled .menu a { text-shadow: none; }
   .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
   .menu { display: flex; gap: 30px; list-style: none; }
   .menu a { font-weight: 500; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -673,6 +682,11 @@ document.querySelectorAll(".tile[data-story]").forEach((t) => t.addEventListener
 }));
 $(".close-story").addEventListener("click", closeStory);
 window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("open")) closeStory(); }, true);
+
+/* Menú: cambia de estilo al salir de la portada */
+const header = $("header.top"), hero = $("#inicio");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > hero.offsetHeight - 90);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 /* Animación al hacer scroll */
 const io = new IntersectionObserver((entries) => {
