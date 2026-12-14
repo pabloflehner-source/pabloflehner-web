@@ -537,9 +537,7 @@ const DATOS = {
   ],
 
   // Lista debajo de las películas, en la sección Cine
-  cineExtra: [
-    { anio: "2009 – 2023", titulo: "Akira Cine", detalle: "Fundador y director. El Ojo de Iberoamérica la eligió cinco veces como la mejor productora de Colombia. En 2023 la vendió para dedicarse a la escena." },
-  ],
+  cineExtra: [],
 
   // Texto corto arriba de los cursos
   docencia: "Da clases de actuación frente a cámara y dirección de actores en ENACC, Congo Films, La Puerta Abierta y Escuela Charlot.",
@@ -661,7 +659,8 @@ $("#works").innerHTML = DATOS.obras.map((o, i) => tileHTML(o, i, "t")).join("");
 $("#films").innerHTML = (DATOS.cine || []).map((o, i) => tileHTML(o, i, "c")).join("");
 $("#docencia").textContent = DATOS.docencia || "";
 
-$("#cine-extra").innerHTML = (DATOS.cineExtra || []).map((t) => `
+if (!(DATOS.cineExtra || []).length) $("#cine-extra").remove();
+else $("#cine-extra").innerHTML = (DATOS.cineExtra || []).map((t) => `
   <li class="reveal">
     <div class="year">${esc(t.anio)}</div>
     <div><h3>${esc(t.titulo)}</h3><p>${esc(t.detalle)}</p></div>
