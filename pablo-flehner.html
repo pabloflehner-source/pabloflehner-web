@@ -295,6 +295,34 @@
   .course dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: .92rem; border-top: 1px solid #d6d6d6; padding-top: 16px; }
   .course dt { color: var(--grey); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; padding-top: 3px; }
   .course .btn { margin-top: auto; align-self: flex-start; }
+  .course .course-btns { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .course .course-btns .btn { margin-top: 0; }
+  /* Página del curso */
+  .curso .kicker { display: block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .curso h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.02; text-wrap: balance; }
+  .curso .sub { margin: 22px 0 26px; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; max-width: 46ch; font-weight: 500; }
+  .curso section { margin-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--black); padding-top: 22px; }
+  .curso h3 { font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.8rem); line-height: 1.05; text-wrap: balance; max-width: 22ch; }
+  .curso .bajada { margin-top: 12px; font-size: 1.1rem; line-height: 1.5; max-width: 56ch; color: #444; }
+  .curso .miedos { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px 34px; }
+  .curso .miedos b { display: block; font-weight: 800; font-size: 1.2rem; line-height: 1.25; margin-bottom: 8px; }
+  .curso .miedos p, .curso .temas-curso p { line-height: 1.55; color: #333; }
+  .curso .temas-curso { list-style: none; margin-top: 26px; display: grid; gap: 0; }
+  .curso .temas-curso li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 18px 0; border-bottom: 1px solid #ddd; }
+  .curso .temas-curso .n { color: var(--red); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .curso .temas-curso b { display: block; font-weight: 800; text-transform: uppercase; font-size: 1rem; letter-spacing: .02em; margin-bottom: 6px; }
+  .curso .temas-curso p { max-width: 62ch; }
+  .curso .rodaje p { margin-top: 16px; font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.5; max-width: 52ch; }
+  .curso .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .curso h4 { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; margin-bottom: 14px; }
+  .curso .dos ul { list-style: none; display: grid; gap: 10px; }
+  .curso .dos li { padding-left: 20px; position: relative; line-height: 1.45; }
+  .curso .dos li::before { content: "■"; position: absolute; left: 0; color: var(--red); font-size: .7em; top: .35em; }
+  .curso .final { background: var(--black); color: #fff; border-top: 0; padding: clamp(30px, 5vw, 60px); }
+  .curso .final h3 { font-size: clamp(2.4rem, 6vw, 5rem); }
+  .curso .final p { margin: 14px 0 24px; font-size: 1.15rem; max-width: 48ch; }
+  .curso .final .btn { background: #fff; color: var(--black); border-color: #fff; }
+  @media (max-width: 760px) { .curso .dos { grid-template-columns: 1fr; } .curso .temas-curso li { grid-template-columns: 46px 1fr; } }
 
   /* ---------- Contacto ---------- */
   .contact { background: var(--black); color: #fff; padding-top: clamp(80px, 12vw, 160px); padding-bottom: clamp(60px, 8vw, 100px); }
@@ -562,18 +590,105 @@ const DATOS = {
   // Texto corto arriba de los cursos
   docencia: "Doy clases de actuación frente a cámara y dirección de actores en ENACC, Congo Films, La Puerta Abierta y Escuela Charlot.",
 
-  cursos: [
-    { etiqueta: "Intensivo", titulo: "Actuación para cámara",
-      descripcion: "Para actrices y actores que vienen del teatro y quieren aprender a estar frente a la cámara. Cada participante se lleva una escena grabada y editada como material audiovisual propio.",
-      temas: [
-        "Del teatro al cine: estéticas de actuación y la cámara como amplificador",
-        "Lentes, planos y emplazamiento: cómo cada decisión técnica cambia la actuación",
-        "La mirada y la escucha: el actor que escucha y reacciona",
-        "Análisis de escena, objetivos y hechos dados",
-        "Rodaje en set: plano máster, primeros planos y continuidad",
+  // Página completa del curso Actuando para la cámara (se abre desde su tarjeta)
+  cursoCamara: {
+    "titulo": "Actuando para la cámara",
+    "subtitulo": "Un curso presencial en Bogotá, corto y concreto, que termina en un rodaje real. Cuatro sábados de clase y un set con cámara, luces y sonido para rodar escenas dirigidas por Pablo Flehner.",
+    "boton": "Quiero más información",
+    "mensaje": "Hola Pablo, quiero más información sobre el curso Actuando para la cámara",
+    "miedosTitulo": "Lo que se siente frente a una cámara",
+    "miedosBajada": "Casi todos los actores pasan por esto, y todo tiene solución. En el curso lo trabajamos uno por uno, frente a una cámara de verdad.",
+    "miedos": [
+      [
+        "Me vi grabado y no me reconocí",
+        "Lo que se siente por dentro no siempre es lo que la cámara registra. Aprendemos a calibrar las dos cosas: grabar, mirar en el monitor, ajustar y volver a probar hasta que lo que se vive sea lo que se ve."
       ],
-      modalidad: "Presencial · rodaje en set", duracion: "24 horas · 2 fines de semana",
-      cupo: "12 participantes (6 duplas)", cuando: "Próxima edición a confirmar" },
+      [
+        "Me dijeron que soy muy teatral",
+        "No se trata de hacer menos. Se trata de saber desde dónde mira la cámara. Venir del teatro es una base enorme; solo falta aprender a medir la energía según el plano y el lente."
+      ],
+      [
+        "No sé qué hacer con las manos",
+        "En cámara, cada movimiento dice algo. Trabajamos la quietud con sentido: moverse con un motivo, en el momento justo, y dejar de hacer cosas «por las dudas»."
+      ],
+      [
+        "Dicen acción y me quedo en blanco",
+        "Los nervios no desaparecen, pero se pueden usar. Entrenamos a poner la atención afuera, en el compañero y en la escena, para que el cuerpo deje de jugar en contra."
+      ],
+      [
+        "Cuando no tengo texto, no sé qué hacer",
+        "El plano más poderoso muchas veces es el de quien escucha. Dejamos de esperar el pie para escuchar de verdad, dejarse afectar y responder desde ahí."
+      ],
+      [
+        "Me preparé tanto que no estuve",
+        "La preparación puede volverse un escudo. Con herramientas de Meisner, aprendemos a llegar preparados y, cuando dicen acción, soltar para estar presentes."
+      ],
+      [
+        "En la toma ocho ya no siento nada",
+        "En cine una escena se repite muchas veces, de lo abierto a lo cerrado. Aprendemos a dosificar, a guardar lo más fino para el primer plano y a encontrar algo vivo en cada toma."
+      ],
+      [
+        "No tengo material para mi reel",
+        "Sin reel no hay casting, y sin casting no hay reel. Por eso el curso termina en un rodaje real: cada participante rueda sus escenas y se lleva todas sus tomas."
+      ]
+    ],
+    "temasTitulo": "Herramientas concretas, probadas en cámara",
+    "temasBajada": "Cada clase pasa por la cámara: se graba, se mira en el monitor y se vuelve a probar. Todo apunta al día de rodaje.",
+    "temas": [
+      [
+        "Teatro y cámara: dos lenguajes",
+        "En el teatro, el público está lejos. En cine, está a centímetros de la cara. Entendemos qué cambia, qué se conserva y por qué la formación teatral es una ventaja cuando se aprende a traducirla."
+      ],
+      [
+        "Lentes, planos y energía",
+        "El mismo gesto se ve distinto en un 50 mm y en un 150 mm. Aprendemos cómo funciona cada lente y cada plano para saber cuánta energía dar en cada toma, como lo hace un actor profesional en el set."
+      ],
+      [
+        "Escuchar y reaccionar",
+        "Ejercicios en pareja para dejar de esperar el pie y empezar a escuchar de verdad. Recibir lo que dice el otro, dejarse afectar y responder. Ahí es donde la cámara encuentra al actor."
+      ],
+      [
+        "Cuerpo, quietud y continuidad",
+        "Qué hacer con las manos, cuándo moverse y cuándo no. Por qué el actor preciso es el que el editor elige, y cómo mantener la continuidad sin perder la vida de la escena."
+      ],
+      [
+        "La mirada",
+        "Los ojos son lo primero que lee la cámara. Dónde mirar, cómo pensar con los ojos y cómo usar el parpadeo y la quietud de la mirada a favor de la escena."
+      ],
+      [
+        "La escena: de la preparación al set",
+        "Hechos dados, objetivos y verbos de acción para entender qué necesita el personaje. Preparamos las escenas del rodaje a fondo para después poder soltarlas."
+      ],
+      [
+        "Desármate: actuar hacia afuera",
+        "El eje del curso. Con herramientas de la técnica Meisner, entrenamos estar presentes y permeables a lo que pasa en la escena, en lugar de ejecutar lo que se ensayó."
+      ]
+    ],
+    "rodajeTitulo": "Un momento frente a cámara para cada participante",
+    "rodaje": "El curso termina en un set de verdad, con equipo técnico. Cada participante rueda sus escenas, en pareja o en monólogo, elegidas de cine y series según su experiencia, y dirigidas personalmente por Pablo. Al final se lleva todas sus tomas en bruto para editar y sumar a su reel.",
+    "paraQuien": [
+      "Para quien viene del teatro y quiere aprender el lenguaje de la cámara.",
+      "Para quien está empezando y busca herramientas prácticas desde el primer día.",
+      "Para quien se presenta a castings y self-tapes y quiere llegar mejor preparado.",
+      "Para quien necesita material de calidad para armar o renovar su reel."
+    ],
+    "datos": [
+      "Presencial, en Bogotá.",
+      "4 sábados de clase de 3 horas.",
+      "Rodaje en set con equipo técnico.",
+      "16 cupos.",
+      "Febrero de 2027. Fechas por confirmar."
+    ],
+    "finalTitulo": "Hay 16 lugares",
+    "finalTexto": "Para conocer las fechas, el valor y cómo inscribirse, hablar con nuestro asesor por WhatsApp.",
+    "finalBoton": "Hablar con un asesor"
+  },
+
+  cursos: [
+    { etiqueta: "Febrero 2027", titulo: "Actuando para la cámara", pagina: "camara",
+      descripcion: "Un curso presencial en Bogotá, corto y concreto, que termina en un rodaje real. Cuatro sábados de clase y un set con cámara, luces y sonido.",
+      modalidad: "Presencial, en Bogotá", duracion: "4 sábados de 3 horas + rodaje en set",
+      cupo: "16 cupos", cuando: "Febrero de 2027. Fechas por confirmar" },
     { etiqueta: "Workshop", titulo: "Dirección de actores",
       descripcion: "¿Cuántas veces te enfrentaste a una escena sin saber cómo destrabar una actuación? Un workshop teórico-práctico e intensivo para directores que quieren conseguir las mejores interpretaciones en cine y teatro. Incluye trabajo corporal con el método Feldenkrais.",
       temas: [
@@ -697,7 +812,8 @@ $("#courses").innerHTML = DATOS.cursos.map((c) => `
       <dt>Cuándo</dt><dd>${esc(c.cuando)}</dd>
       ${c.cupo ? `<dt>Cupo</dt><dd>${esc(c.cupo)}</dd>` : ""}
     </dl>
-    <a class="btn" href="mailto:${esc(DATOS.email)}?subject=${encodeURIComponent("Próxima edición: " + c.titulo)}">Avisame de la próxima edición</a>
+    ${c.pagina ? `<div class="course-btns"><button class="btn" type="button" data-open-course="${esc(c.pagina)}">Ver el curso</button><a class="btn ghost" href="${waLink(DATOS.cursoCamara.mensaje)}" target="_blank" rel="noopener">${esc(DATOS.cursoCamara.boton)}</a></div>`
+      : `<a class="btn" href="mailto:${esc(DATOS.email)}?subject=${encodeURIComponent("Próxima edición: " + c.titulo)}">Avisame de la próxima edición</a>`}
   </article>`).join("");
 
 $("#socials").innerHTML = DATOS.redes.map((r) =>
@@ -761,6 +877,31 @@ const openStory = (id) => {
   panel.scrollTop = 0; panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 };
+/* Página del curso, en el mismo panel */
+const cursoHTML = (c) => {
+  const wa = `<a class="btn" href="${waLink(c.mensaje)}" target="_blank" rel="noopener">`;
+  return `<div class="curso">
+    <span class="kicker">Curso · Febrero 2027</span>
+    <h2>${esc(c.titulo)}</h2>
+    <p class="sub">${esc(nb(c.subtitulo))}</p>
+    ${wa}${esc(c.boton)}</a>
+    <section><h3>${esc(c.miedosTitulo)}</h3><p class="bajada">${esc(c.miedosBajada)}</p>
+      <div class="miedos">${c.miedos.map(([t, d]) => `<div><b>«${esc(t)}»</b><p>${esc(d)}</p></div>`).join("")}</div></section>
+    <section><h3>${esc(c.temasTitulo)}</h3><p class="bajada">${esc(c.temasBajada)}</p>
+      <ol class="temas-curso">${c.temas.map(([t, d], i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join("")}</ol></section>
+    <section class="rodaje"><h3>${esc(c.rodajeTitulo)}</h3><p>${esc(nb(c.rodaje))}</p></section>
+    <section class="dos"><div><h4>Para quién es</h4><ul>${c.paraQuien.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div><h4>Datos del curso</h4><ul>${c.datos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></section>
+    <section class="final"><h3>${esc(c.finalTitulo)}</h3><p>${esc(c.finalTexto)}</p>${wa}${esc(c.finalBoton)}</a></section>
+  </div>`;
+};
+const openCourse = () => {
+  panelInner.innerHTML = cursoHTML(DATOS.cursoCamara);
+  panel.style.background = ""; panel.style.color = ""; panel.classList.remove("tema");
+  panel.scrollTop = 0; panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+};
+document.querySelectorAll("[data-open-course]").forEach((b) => b.addEventListener("click", openCourse));
 const closeStory = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
 /* La ficha se abre solo con un clic o toque intencional: si el dedo o el mouse
    se movió (deslizar para bajar), si fue largo, o si la página se estaba moviendo, no se abre. */
