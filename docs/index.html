@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Flehner · Dramaturgo y director</title>
+<link rel="canonical" href="https://pabloflehner.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="img/321b73e449f9.webp" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://pabloflehner.com/">
+<meta property="og:title" content="Pablo Flehner · Dramaturgo y director">
+<meta property="og:description" content="Dramaturgo y director argentino radicado en Bogotá. Obras de teatro, cine y cursos.">
+<meta property="og:image" content="https://pabloflehner.com/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Pablo Flehner, dramaturgo y director argentino radicado en Bogotá. Obras de teatro, cine y cursos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ COLORES Y TIPOGRAFÍA (editables) ============ */
+  :root {
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --grey: #666666;
+    --light: #f2f2f2;
+    --red: #e63a2e;
+    --font: "Outfit", "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(20px, 3.2vw, 44px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white); color: var(--black);
+    font-family: var(--font); font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+  .pad { padding-left: var(--pad); padding-right: var(--pad); }
+  .caps { text-transform: uppercase; letter-spacing: .02em; }
+
+  /* ---------- Encabezado ---------- */
+  header.top {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 78px; color: #fff;
+    /* Sobre la portada: degradado oscuro para que el menú se lea sobre la foto */
+    background: linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,0));
+    transition: background .3s, color .3s, box-shadow .3s;
+  }
+  header.top .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
+  /* Al bajar de la portada: franja blanca con letras negras y aparece el nombre */
+  header.top.scrolled { background: #fff; color: var(--black); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  header.top.scrolled .logo { opacity: 1; pointer-events: auto; }
+  header.top .menu a { text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  header.top.scrolled .menu a { text-shadow: none; }
+  .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .menu { display: flex; gap: 30px; list-style: none; }
+  .menu a { font-weight: 500; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+  .menu a:hover { opacity: .6; }
+  .burger { display: none; background: none; border: 0; color: inherit; cursor: pointer; width: 28px; height: 28px; }
+  .burger span { display: block; height: 2px; background: currentColor; margin: 5px 0; }
+
+  .drawer {
+    position: fixed; inset: 0; z-index: 30; background: var(--black); color: #fff;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    transform: translateY(-100%); transition: transform .45s cubic-bezier(.7,0,.2,1);
+  }
+  .drawer.open { transform: none; }
+  .drawer a { font-weight: 800; font-size: clamp(2.6rem, 12vw, 5rem); line-height: 1.05; text-transform: uppercase; }
+  .drawer .close { position: absolute; top: 24px; right: var(--pad); background: none; border: 0; color: #fff; font: 500 .85rem var(--font); letter-spacing: .1em; cursor: pointer; }
+
+  /* ---------- Portada ---------- */
+  .hero { position: relative; height: 100vh; min-height: 560px; background: var(--black); overflow: hidden; }
+  .hero .bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: brightness(.68) saturate(1.05);
+    transform: scale(1.06); animation: drift 14s ease-out forwards;
+  }
+  @keyframes drift { to { transform: scale(1); } }
+  /* Sombra arriba de la foto para que el menú se lea siempre */
+  .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 240px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+  .hero h1, .hero .sub, .hero .feature { z-index: 2; }
+  /* Que el menú fijo no tape el título de la sección */
+  section, footer { scroll-margin-top: 78px; }
+  .hero h1 {
+    position: absolute; left: var(--pad); bottom: calc(var(--pad) - .1em);
+    color: #fff; font-weight: 800; text-transform: uppercase;
+    font-size: clamp(3.6rem, 10.5vw, 10.5rem); line-height: .84; letter-spacing: -.02em;
+  }
+  .hero .sub {
+    position: absolute; right: var(--pad); top: 110px; color: #fff;
+    font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-align: right; opacity: .85;
+  }
+
+  /* Destacado en la portada (obra en cartel) */
+  .hero .feature {
+    position: absolute; right: var(--pad); bottom: var(--pad); max-width: 330px; color: #fff; text-align: right;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  .hero .feature .tag { background: var(--red); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; }
+  .hero .feature h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; }
+  .hero .feature p { font-size: .92rem; color: #ddd; }
+  .hero .feature a.more:hover { opacity: .7; }
+  .hero .feature .links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 18px; }
+  .hero .feature .soon { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #ccc; flex-basis: 100%; text-align: inherit; }
+  @media (max-width: 900px) { .hero .feature .links { justify-content: flex-start; } }
+  @media (max-width: 900px) {
+    /* En celular el recuadro va abajo, sobre el nombre, para no tapar las caras */
+    .hero .feature { left: var(--pad); right: var(--pad); bottom: calc(var(--pad) + clamp(3.6rem, 10.5vw, 10.5rem) * 1.7 + 14px); text-align: left; align-items: flex-start; max-width: none; gap: 8px; }
+    .hero .feature p { font-size: .85rem; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 62%; z-index: 1; pointer-events: none;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.6) 55%, rgba(0,0,0,0)); }
+    .hero .bg { inset: 0 0 auto 0; height: 60%; background-position: 80% center; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  }
+
+  /* El afiche de Quizás.hoy se ve desde arriba para que no se corte el título */
+
+  /* Obras de teatro: una debajo de otra, cada una con su historia y fotos */
+  .tile[data-story] .media { cursor: pointer; }
+  /* Afiches: se muestran enteros, sin recortar, sobre un fondo del color del afiche */
+  .story-panel img.lead.afiche { aspect-ratio: auto; max-height: 82vh; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; }
+  .story .text .q { font-weight: 800; text-transform: uppercase; font-size: .85rem; letter-spacing: .06em; margin-top: 1.6em; }
+  .story .text .q + p { margin-top: .4em; }
+  .story .text .quote { font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.05; }
+  .story-panel.tema .meta { color: inherit; opacity: .7; }
+  .story-panel.tema .kicker { color: inherit; }
+  .tile .open-story { margin-right: 18px; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); margin-top: 26px; align-items: start; }
+  .story.solo { grid-template-columns: 1fr; }
+  .story .text { font-size: 1.05rem; line-height: 1.6; max-width: 58ch; }
+  .story .text p + p { margin-top: 1em; }
+  .story .text .kicker { display: block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story .pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .story .pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .story .pics.full { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: start; }
+  .story .pics.full img { aspect-ratio: auto; object-fit: contain; }
+  .story.solo .pics { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); max-width: 900px; }
+  .story.solo .pics.full { grid-template-columns: 1fr 1fr; max-width: none; }
+  @media (max-width: 760px) { .story.solo .pics.full { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+
+  /* Panel que se abre con la historia de cada obra */
+  .story-panel {
+    position: fixed; inset: 0; z-index: 55; background: var(--white); overflow-y: auto;
+    transform: translateY(100%); transition: transform .45s cubic-bezier(.7,0,.2,1); visibility: hidden;
+  }
+  .story-panel.open { transform: none; visibility: visible; }
+  .story-panel .inner { max-width: 1200px; margin: 0 auto; padding: 40px var(--pad) 90px; }
+  .story-panel .story-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 18px var(--pad); background: inherit; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .story-panel .close-story { font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 2px solid currentColor; padding: 0 0 3px; color: inherit; cursor: pointer; }
+  .story-panel .close-story:hover { opacity: .6; }
+  .story-panel h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
+  .story-panel .meta { margin: 14px 0 28px; color: var(--grey); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .story-panel .lead { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .story-panel .summary { margin-top: 26px; font-size: 1.1rem; max-width: 60ch; }
+  .story-panel .ficha { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; border-top: 2px solid currentColor; border-bottom: 1px solid #ddd; padding: 18px 0; }
+  .story-panel .ficha ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 800; text-transform: uppercase; font-size: .95rem; letter-spacing: .03em; }
+  .tile .cap .en-card { font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+  .story-panel .cifras { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 2px solid currentColor; padding-top: 22px; }
+  .story-panel .cifras b { display: block; font-weight: 800; text-transform: uppercase; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; color: var(--red); }
+  .story-panel .cifras span { display: block; margin-top: 8px; font-size: .95rem; line-height: 1.4; max-width: 28ch; }
+  .story-panel .reels { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .story-panel .reels .kicker { grid-column: 1 / -1; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story-panel .reels iframe { width: 100%; height: 640px; border: 0; background: #fff; }
+  .story-panel .prensa { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 34px; }
+  .story-panel .prensa .kicker { grid-column: 1 / -1; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story-panel .prensa blockquote p { font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.3; }
+  .story-panel .prensa cite { display: block; margin-top: 10px; font-style: normal; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+  .story-panel .prensa .medios { grid-column: 1 / -1; color: var(--grey); font-size: .9rem; }
+  .story-panel .premios { margin-top: 36px; }
+  .story-panel .premios .kicker { display: block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story-panel .premios ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 30px; border-top: 2px solid currentColor; }
+  .story-panel .premios li { padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.15); display: flex; flex-direction: column; gap: 2px; }
+  .story-panel .premios li b { font-weight: 800; text-transform: uppercase; font-size: .9rem; letter-spacing: .02em; }
+  .story-panel .premios li span { font-size: .95rem; }
+  .story-panel .gira { margin-top: 56px; border-top: 2px solid currentColor; padding-top: 22px; max-width: 62ch; }
+  .story-panel .gira .kicker { display: block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story-panel .gira p { font-size: 1.15rem; line-height: 1.55; margin-bottom: 22px; }
+  .story-panel .ficha li::before { content: "■ "; color: var(--red); font-size: .7em; vertical-align: middle; }
+  @media (max-width: 760px) { .story-panel .lead { aspect-ratio: 3 / 2; } }
+
+  /* Enlace a video dentro de una obra */
+  /* Un solo estilo para todos los enlaces de texto: MAYÚSCULAS + subrayado + flecha */
+  .tile .watch, .hero .feature a.more, .story-panel .watch {
+    display: inline-block; font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase;
+    border: 0; border-bottom: 2px solid currentColor; padding: 0 0 3px; background: none; color: inherit; cursor: pointer; }
+  .tile .watch { margin-top: 10px; }
+  .tile .watch:hover, .hero .feature a.more:hover { opacity: .6; }
+  .tile .soon { display: inline-block; margin-top: 10px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+
+  /* Ventana para ver videos sin salir de la página */
+  button.watch { background: none; border: 0; border-bottom: 2px solid currentColor; color: inherit; cursor: pointer; font-family: var(--font); }
+  .video-modal {
+    position: fixed; inset: 0; z-index: 60; background: rgba(10,10,10,.94);
+    display: none; align-items: center; justify-content: center; padding: var(--pad);
+  }
+  .video-modal.open { display: flex; }
+  .video-modal .box { width: min(1200px, 100%, calc((100vh - 140px) * 16 / 9)); display: flex; flex-direction: column; gap: 14px; }
+  .video-modal .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-modal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-modal .close-video { align-self: flex-end; }
+
+  /* ---------- Manifiesto ---------- */
+  .statement { padding-top: clamp(80px, 12vw, 160px); padding-bottom: clamp(80px, 12vw, 160px); }
+  .statement > p {
+    font-weight: 800; text-transform: uppercase;
+    font-size: clamp(2rem, 5.6vw, 5rem); line-height: 1.1; letter-spacing: -.01em;
+    max-width: 18ch; text-wrap: balance;
+  }
+  .statement p .g { color: #8f8f8f; }
+  .statement .row { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 18px 30px; border: 2px solid var(--black); background: var(--black); color: #fff;
+    font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: transparent; color: var(--black); }
+  .btn.ghost { background: transparent; color: var(--black); }
+  .btn.ghost:hover { background: var(--black); color: #fff; }
+  .btn.inv { background: #fff; color: var(--black); border-color: #fff; }
+  .btn.inv:hover { background: transparent; color: #fff; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ---------- Títulos de sección ---------- */
+  .label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 2px solid var(--black); padding-top: 14px; margin-bottom: 36px;
+    font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .label b { font-weight: 800; }
+  section { padding-bottom: clamp(80px, 10vw, 140px); }
+
+  /* ---------- Obras (grilla tipo portfolio) ---------- */
+  /* Grilla de afiches verticales: tres por fila, cada afiche en su proporción real */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 34px); align-items: stretch; }
+  .tile { position: relative; display: flex; flex-direction: column; }
+  .tile .media {
+    position: relative; aspect-ratio: 5 / 7; overflow: hidden; background: var(--light);
+  }
+  /* Todos los afiches a la misma altura (5:7), centrados arriba */
+  .tile .media img { object-position: center top; }
+  .tile { cursor: pointer; }
+  .tile .cap .more-btn { margin-top: auto; align-self: flex-start; }
+  .tile .cap > :has(+ .more-btn) { margin-bottom: 18px; }
+  .tile:hover .cap .more-btn { background: transparent; color: var(--black); }
+  @media (max-width: 760px) { .tile .cap .more-btn { align-self: stretch; justify-content: center; } }
+  .tile .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; }
+  .tile:hover .media img { transform: scale(1.04); }
+  .tile .solid {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+    background: var(--red); color: #fff; padding: 20px;
+    font-weight: 800; text-transform: uppercase; font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: .95;
+  }
+  .tile .over {
+    position: absolute; inset: 0; background: rgba(10,10,10,.82); color: #fff;
+    padding: clamp(18px, 2.6vw, 34px); display: flex; flex-direction: column; justify-content: flex-end;
+    opacity: 0; transition: opacity .35s;
+  }
+  .tile:hover .over, .tile:focus-within .over { opacity: 1; }
+  .tile .over p { font-size: .98rem; max-width: 46ch; color: #ddd; }
+  .tile .over .who { margin-top: 12px; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+  .tile .cap { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; flex: 1; }
+  .tile .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 18px; }
+  .tile .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .tile .cap h3 { white-space: nowrap; font-weight: 800; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; }
+  .tile .cap span { color: var(--grey); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ---------- Trayectoria ---------- */
+  /* Sobre mí */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 4vw, 60px); align-items: start; }
+  .about-grid.no-photo { grid-template-columns: 1fr; }
+  .about-grid { margin-top: clamp(40px, 5vw, 72px); }
+  .about-photo { aspect-ratio: 4 / 5; background: var(--light) 62% center / cover no-repeat; position: sticky; top: 110px; }
+  .about-text { font-weight: 500; font-size: clamp(1.15rem, 1.9vw, 1.55rem); line-height: 1.45; max-width: 44ch; }
+  .about-text p + p { margin-top: 1em; }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .about-photo { position: static; aspect-ratio: 4 / 3; } }
+  .timeline { list-style: none; }
+  .timeline li {
+    display: grid; grid-template-columns: minmax(120px, 1fr) 3fr; gap: 24px;
+    padding: 22px 0; border-bottom: 1px solid #ddd;
+  }
+  .timeline .year { font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
+  .timeline h3 { font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; }
+  .timeline p { color: var(--grey); margin-top: 2px; }
+
+  /* Texto corto debajo del título de una sección */
+  .cursos-frase { font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 5.6vw, 5rem); line-height: 1.1; letter-spacing: -.01em; max-width: 18ch; text-wrap: balance; margin: clamp(30px, 5vw, 60px) 0 clamp(28px, 4vw, 48px); }
+  .cursos-texto { font-weight: 500; font-size: clamp(1.15rem, 1.9vw, 1.55rem); line-height: 1.45; max-width: 44ch; margin-bottom: 28px; }
+  .cursos-texto p + p { margin-top: 1em; }
+  .intro { font-weight: 500; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; max-width: 52ch; margin-bottom: 36px; }
+  .timeline.sub-list { margin-top: 48px; border-top: 2px solid var(--black); }
+
+  /* ---------- Cursos ---------- */
+  .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .course { background: var(--light); padding: clamp(26px, 3vw, 42px); display: flex; flex-direction: column; gap: 16px; min-height: 380px; }
+  .course .tag { align-self: flex-start; background: var(--red); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; }
+  .course h3 { font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+  .course p { color: #444; }
+  .course .temas { list-style: none; counter-reset: t; display: grid; gap: 8px; }
+  .course .temas li { counter-increment: t; display: grid; grid-template-columns: 34px 1fr; font-weight: 500; }
+  .course .temas li::before { content: counter(t, decimal-leading-zero); color: var(--red); font-weight: 800; }
+  .course dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: .92rem; border-top: 1px solid #d6d6d6; padding-top: 16px; }
+  .course dt { color: var(--grey); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; padding-top: 3px; }
+  .course .btn { margin-top: auto; align-self: flex-start; }
+  .course .course-btns { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .course .course-btns .btn { margin-top: 0; }
+  /* Página del curso */
+  .curso .kicker { display: block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .story-panel .curso .cifras b { font-size: clamp(1.8rem, 3vw, 2.6rem); overflow-wrap: normal; }
+  .curso .miedos-k { margin-top: 44px; }
+  .curso .miedos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 30px; border-top: 2px solid currentColor; }
+  .curso .miedos > div { padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.15); }
+  .curso .miedos b { display: block; font-weight: 800; font-size: 1.1rem; line-height: 1.25; margin-bottom: 6px; }
+  .curso .miedos p { line-height: 1.5; color: #333; font-size: .95rem; }
+  .curso .story { margin-top: 44px; }
+  .curso .temas-cortos { list-style: none; counter-reset: t; border-top: 2px solid currentColor; }
+  .curso .temas-cortos li { counter-increment: t; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.15); font-weight: 800; text-transform: uppercase; font-size: .9rem; letter-spacing: .02em; }
+  .curso .temas-cortos li::before { content: counter(t, decimal-leading-zero) "  "; color: var(--red); }
+  .curso .rodaje-p { margin-top: 22px; }
+  .curso .quien { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
+  .curso .quien li { padding-left: 20px; position: relative; line-height: 1.45; }
+  .curso .quien li::before { content: "■"; position: absolute; left: 0; color: var(--red); font-size: .7em; top: .35em; }
+
+  /* ---------- Contacto ---------- */
+  .contact { background: var(--black); color: #fff; padding-top: clamp(80px, 12vw, 160px); padding-bottom: clamp(60px, 8vw, 100px); }
+  .contact h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(3.5rem, 13vw, 12rem); line-height: .85; letter-spacing: -.02em; }
+  .contact .mail { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 26px; }
+  .contact .mail .lines { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .contact .mail a { font-weight: 500; font-size: clamp(1.3rem, 3vw, 2.2rem); border-bottom: 2px solid #fff; }
+  .contact .foot {
+    margin-top: clamp(70px, 10vw, 130px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #999;
+  }
+  .contact .foot a:hover { color: #fff; }
+  .socials { display: flex; gap: 22px; }
+
+  /* Aviso de copiado */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 50;
+    background: var(--red); color: #fff; padding: 13px 22px;
+    font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 900px) { .menu { display: none; } .burger { display: block; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; gap: 44px; }
+    .label { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .label span { color: var(--grey); font-size: .72rem; }
+    .tile .over { position: static; opacity: 1; background: none; color: var(--black); padding: 10px 0 0; }
+    .tile .over p { color: #444; }
+    .tile .over .who { color: var(--grey); }
+    .tile { display: flex; flex-direction: column; }
+    .hero .sub { top: 90px; }
+    .timeline li { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (hover: none) {
+    .tile .over { position: static; opacity: 1; background: none; color: var(--black); padding: 10px 0 0; }
+    .tile .over p { color: #444; }
+    .tile .over .who { color: var(--grey); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero .bg { animation: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <a class="logo" href="#inicio">Pablo Flehner</a>
+  <ul class="menu">
+    <li><a href="#teatro">Obras</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="drawer pad" aria-hidden="true">
+  <button class="close">Cerrar ✕</button>
+  <a href="#inicio">Inicio</a>
+  <a href="#teatro">Obras</a>
+  <a href="#cursos">Cursos</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="hero" id="inicio">
+  <div class="bg" id="hero-bg"></div>
+  <h1>Pablo<br>Flehner</h1>
+  <div class="sub">Dramaturgo<br>Director</div>
+  <div class="feature" id="feature"></div>
+</div>
+
+<div class="statement pad" id="sobre">
+  <p class="reveal" id="statement"></p>
+  <div class="about-grid reveal" id="about-grid">
+    <div class="about-photo" id="about-photo" role="img" aria-label="Pablo Flehner ensayando"></div>
+    <div class="about-text" id="about-text"></div>
+  </div>
+  <div class="row reveal">
+    <a class="btn" href="#teatro">Ver obras</a>
+    <button class="btn ghost copy-email" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copiar email
+    </button>
+  </div>
+</div>
+
+<section id="teatro" class="pad">
+  <div class="label reveal"><b>Obras</b><span>Teatro · Cine · Bogotá · Buenos Aires</span></div>
+  <div class="grid" id="works"></div>
+</section>
+
+
+
+<section id="cursos" class="pad">
+  <div class="label reveal"><b>Cursos</b><span>Para actores y directores</span></div>
+  <p class="cursos-frase reveal" id="cursos-frase"></p>
+  <div class="cursos-texto reveal" id="cursos-texto"></div>
+  <p class="intro reveal" id="docencia"></p>
+  <div class="courses" id="courses"></div>
+</section>
+
+
+<footer id="contacto" class="contact pad">
+  <h2 class="reveal">Hablemos</h2>
+  <div class="mail reveal">
+    <div class="lines">
+      <a id="email-link" href="#"></a>
+      <a id="wa-link" href="#" target="_blank" rel="noopener"></a>
+    </div>
+    <button class="btn inv copy-email" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copiar email
+    </button>
+  </div>
+  <div class="foot">
+    <span>© <span id="year"></span> Pablo Flehner</span>
+    <div class="socials" id="socials"></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copiado</div>
+
+<div class="story-panel" id="story-panel" aria-hidden="true" role="dialog" aria-label="Historia de la obra">
+  <div class="story-bar"><button class="close-story" type="button">Cerrar ✕</button></div>
+  <div class="inner" id="story-inner"></div>
+</div>
+
+<div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-label="Video">
+  <div class="box">
+    <button class="btn inv close-video" type="button">Cerrar video ✕</button>
+    <div class="frame" id="video-frame"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   EDITÁ TU CONTENIDO ACÁ
+   Todo lo que aparece en la página sale de estos datos.
+   Para sumar una obra, curso o hito, copiá un bloque { ... } y cambiale el texto.
+   Para sumar más fotos a una obra, agregá "galeria: [...]" con varias imágenes.
+   Para usar fotos: poné la imagen en la misma carpeta que este archivo
+   y escribí su nombre en "imagen" (ej: "mi-obra.jpg"). Si lo dejás vacío
+   se muestra un recuadro rojo con el título.
+   ===================================================================== */
+const DATOS = {
+  email: "pabloflehner@gmail.com",
+  whatsapp: "+57 311 236 3104",
+  foto: "img/4880e95e9206.webp", // tu retrato para "Sobre mí" (ej: "pablo.jpg"). Si queda vacío, se muestra solo el texto.
+  // Frase grande debajo de la portada. Lo que va entre *asteriscos* sale en gris.
+  bio: "Hago un teatro que primero busca que la gente se ría *y después, que se dé cuenta de qué se reía.*",
+  // Sigue a la frase grande, como continuación
+  bioSigue: "Así fue «Una idiotez», de Philipp Löhle: cuatro temporadas en el Teatro Charlot y una gira a Medellín. Así es «¿Estás ahí?», de Javier Daulte, que estrené en 2026 en la misma sala y vuelve en febrero de 2027. Y así será «Caída libre», mi propio texto, nacido como guion de cine, que estreno en mayo de 2027 en Maldita Vanidad: una comedia negra en la que dos hombres pelean por contar la misma historia de amor. Ninguno le pregunta a ella cómo fue.",
+  // Obra destacada en la portada. Para sacarla, borrá este bloque o dejá titulo: "".
+  destacado: {
+    etiqueta: "Reestreno · 5 de febrero 2027",
+    titulo: "¿Estás ahí?",
+    texto: "Teatro Charlot, Bogotá. Desde el viernes 5 de febrero de 2027, 8 pm, durante un mes. De Javier Daulte. Con Diana Ángel y Juan Camilo Prada.",
+    enlace: "#teatro", textoEnlace: "Ver la obra", historia: "t0",
+    boletas: "", // pegá acá el link de boletas cuando lo tengas
+    pedirDossier: "Hola Pablo, quiero recibir el dossier de ¿Estás ahí?", // mensaje que llega por WhatsApp
+  },
+  // Texto "Sobre mí", un párrafo por renglón.
+  sobreMi: [
+    "Soy argentino y vivo en Bogotá. Durante veinticinco años dirigí videoclips, cortometrajes, documentales y publicidad.",
+    "La bisagra fue la pandemia. Ensayaba en Buenos Aires «Quizás.hoy», mi versión de una obra de Igor Bauersima, cuando cerraron las salas. En lugar de estrenarla, la filmé en un teatro, sin cortes. Fue mi primer largometraje, estrenado en 2023. En esa misma cuarentena dirigí «Fin del miedo», un corto premiado en festivales de Chicago, California y San Francisco. Con la película terminada, vendí Akira Cine, la productora que conduje quince años y que festivales internacionales eligieron como la mejor de Colombia, para dedicarme a las artes escénicas.",
+    "Del cine me traje el montaje: cortar y reescribir hasta que la historia funcione. El teatro me dio lo otro: actores que sostienen la historia entera frente a un público que, función a función, muestra qué atrapa y qué no. Eso es lo que enseño en mis cursos.",
+    "Si programás, producís o querés tomar un curso, escribime.",
+  ],
+  portada: "", // foto de fondo de la portada; si queda vacío usa la obra marcada con enPortada: true
+
+  // OBRAS DE TEATRO (la primera de la lista sale grande, a todo el ancho)
+  obras: [
+    { titulo: "¿Estás ahí?", anio: "2026 · Reestreno febrero 2027", enPortada: true,
+      // Lo que más le sirve a un programador, en la ficha
+      // Cierre de la historia: lo que necesita una sala para llevarla
+      gira: "Son dos actores y ochenta minutos, para mayores de 9 años. Viajamos con un equipo de seis personas y una escenografía que entra en un camión pequeño: la casa se arma, con luces, en un solo día.",
+      pedirDossier: "Hola Pablo, quiero recibir el dossier de ¿Estás ahí?",
+      // Videos publicados en Instagram (se ven dentro de la ficha)
+      reels: [
+        "https://www.instagram.com/reel/DeSAxEgRcTx/",
+        "https://www.instagram.com/reel/DehhZQ0MGN4/",
+        "https://www.instagram.com/reel/DemxfZessXW/",
+      ],
+      afiche: "img/61e9ae058538.webp", // afiche para la grilla; "imagen" es la foto de la historia y la portada
+      tipo: "Dirección: Pablo Flehner · Dramaturgia: Javier Daulte",
+      descripcion: "Ana, una oftalmóloga, y Francisco, un mago, se mudan juntos para empezar de nuevo, pero en su nuevo hogar hay una presencia invisible. Una comedia de convivencia que se vuelve un retrato íntimo de la distancia entre dos personas que se aman.",
+      lugar: "Teatro Charlot · Bogotá · Con Diana Ángel y Juan Camilo Prada",
+      // La historia del montaje: un desafío, una anécdota. Separá párrafos con \n\n
+      historia: "El desafío era hacer visible lo invisible. Para eso armamos una casa hiperrealista, con estética de sitcom, donde de pronto las puertas se abren solas, las luces cambian y los objetos se mueven frente al público. Cuanto más real es la casa, más sorprende y más hace reír lo sobrenatural.\n\n«Me interesa la comedia cuando se anima a hablar de algo serio. En ¿Estás ahí? lo invisible es una presencia extraña en el departamento, pero también todo lo que una pareja deja de decirse. Quise que el público se ría a carcajadas y que, sin darse cuenta, se reconozca.»\n\nLas seis funciones de la primera temporada, en octubre de 2026, se hicieron con sala llena. En febrero de 2027 vuelve al Teatro Charlot por un mes.",
+      galeria: ["img/489e4dc67a4e.webp", "img/723610ddef35.webp"],
+      imagen: "img/321b73e449f9.webp" },
+    { titulo: "Una idiotez", anio: "Julio 2024 – 2026",
+      gira: "Son cinco actores y ochenta minutos. Ya hizo cuatro temporadas en el Teatro Charlot y viajó a la sala grande del Teatro Mario Laserna y al Claustro Comfama de Medellín.",
+      pedirDossier: "Hola Pablo, quiero recibir el dossier de Una idiotez",
+      afiche: "img/ea11f3474cc4.webp", tipo: "Adaptación, dirección y producción: Pablo Flehner · Dramaturgia: Philipp Löhle",
+      descripcion: "Comedia ambientada a mediados del siglo pasado, en un mundo sin internet ni celulares, donde aparece el Señor Kwant: alguien que lo sabe todo, ayuda en todo y poco a poco empieza a decidir por todos. Cuatro temporadas en el Teatro Charlot y funciones en Medellín.",
+      lugar: "Teatro Charlot · Bogotá · Medellín",
+      textoEnlace: "Ver el tráiler", enlace: "https://vimeo.com/1000831876",
+      cifras: [
+        { n: "4", t: "temporadas en el Teatro Charlot, Bogotá" },
+        { n: "1", t: "función en la sala grande del Teatro Mario Laserna, Universidad de los Andes" },
+        { n: "2", t: "funciones en el Claustro Comfama, Medellín. La segunda, a sala llena por el boca a boca" },
+      ],
+      prensa: [
+        { cita: "Nos cuenta que el mundo está roto y lo expresa con humor, nos regala un pretexto para encontrarnos, un consuelo para abrazarnos en la sonrisa.", medio: "El Cuerpo Sin · María Cristina Méndez Tapiero" },
+        { cita: "La comedia que a través del humor invita a la reflexión.", medio: "RCN Radio" },
+        { cita: "Una fascinante historia que mezcla humor y reflexión sobre la tecnología.", medio: "Caracol Radio" },
+      ],
+      prensaMedios: "También en Publimetro, Cromos, Diners, El Nuevo Siglo y Canal Trece.",
+      historia: "Mediados del siglo pasado: nadie oyó hablar de internet. Theo Glass, un enciclopedista, recibe en su casa a un señor Kwant, un ser que lo sabe todo y llega a ayudarlo sin pedir nada a cambio. Primero Theo se queda sin trabajo, después sin pareja y pronto lo pierde todo.\n\n«Antes usábamos Google para buscar cosas. Ahora usamos Google para que nos busque a nosotros. Creímos utilizar las redes sociales, pero ahora las redes nos utilizan a nosotros.» Por eso la adapté, la dirigí y la produje: la historia de Theo es la historia de todos.\n\nCon Juan Camilo Prada, Juan Pablo Gómez, Cielo Ospina, Karen Sauer y David Mateus, y música original de Ezequiel Flehner. Hizo cuatro temporadas en el Teatro Charlot y viajó a Medellín.",
+      galeria: ["img/c59812c5ed7d.webp", "img/fc7159263c44.webp", "img/d0c29bae2aac.webp", "img/09a53857c167.webp"],
+      imagen: "img/efdafbd4e512.webp" },
+    { titulo: "Caída libre", anio: "Mayo 2027", tipo: "Texto y dirección: Pablo Flehner",
+      gira: "Se estrena en mayo de 2027 en Maldita Vanidad. Si querés programarla después del estreno, hablemos.",
+      pedirDossier: "Hola Pablo, quiero saber más de Caída libre", textoPedir: "Escribime por WhatsApp",
+      descripcion: "Una comedia negra en la que dos hombres pelean por contar la misma historia de amor, la de Agustín y Virginia en la crisis de 2001. Ninguno le pregunta a ella cómo fue. Nació como guion de cine y ahora se pone a prueba frente al público.",
+      lugar: "Maldita Vanidad · Bogotá · Próximo estreno",
+      historia: "",
+      galeria: [],
+      afiche: true,
+      imagen: "img/d37b977de28d.webp" },
+  ],
+
+  // CINE (misma forma que las obras)
+  cine: [
+    { titulo: "Quizás.hoy", anio: "2023", tipo: "Película · Guion y dirección: Pablo Flehner",
+      descripcion: "Julie busca un compañero para suicidarse y August acepta. En los fiordos noruegos, al borde del precipicio, descubren que no se conocen lo suficiente como para morir juntos. Cae la noche, aparecen las luces boreales y algo cambia. Mi versión de una obra de Igor Bauersima, con Agustín García Moreno y Sofía Black Kali. Una obra de teatro filmada en un teatro: su primer largometraje. Se proyectó en el Cine Club Lucero y en el San Felipe Open.",
+      lugar: "Akira Cine · Bogotá y Buenos Aires",
+      enlace: "https://vimeo.com/701223922", textoEnlace: "Ver el tráiler",
+      tituloHistoria: "Cómo nació",
+      historia: "Nació como una obra de teatro. Siempre quise hacer teatro, pero, pandemia mediante, se convirtió en otra cosa.\n\nCuando encontré la obra de Igor Bauersima me movilizó: tocaba temas que siempre me interesaron y solo requería dos actores, lo que me pareció que iba a ser fácil. Eso creí, pero no fue así. Conseguí los derechos, analicé la obra, la desarmé y la volví a armar: fueron unos seis meses de trabajo de escritorio. Después vinieron nueve meses de búsqueda de actores y más de treinta audiciones.\n\nEn febrero de 2020 teníamos todo, el equipo y los derechos, y empezamos a ensayar. A las pocas semanas explotó la pandemia. Intentamos ensayar por Zoom y no funcionó. Con tapabocas, tampoco.\n\nCansado de esperar, y con el reloj corriendo porque tenía que volver a Bogotá, convoqué al grupo y les propuse retomar los ensayos para filmar la obra: armar una puesta como para estrenar en teatro, pero para tener una película. Ensayamos dos meses de forma intensiva y armamos un equipo híbrido. Un iluminador de teatro trabajó junto a un director de fotografía de cine, diseñamos un mapping y las proyecciones, y usamos un teatro como única locación.\n\nFilmamos todo en tres largos días, con un equipo de veinte personas. El corte final dura 65 minutos.",
+      galeria: ["img/10effc9943c4.webp", "img/9e2fc67c2b2f.webp", "img/580399df87fd.webp"],
+      afiche: "img/6e9c47e6184b.webp",
+      imagen: "img/ac45c4032861.webp" },
+    { titulo: "Fin del miedo", anio: "2022", tipo: "Cortometraje · Un film de Pablo Flehner",
+      premios: [
+        ["Chicago Indie Film Awards 2021", "Mejor corto documental"],
+        ["California Indies 2021", "Mejor corto documental"],
+        ["Independent Shorts Awards 2022", "Mejor corto LGBTQ"],
+        ["San Francisco Indie Short Festival", "Segundo puesto, mejor corto internacional"],
+        ["Dallas Movie Awards Festival 2022", "Selección oficial"],
+        ["Hollywood International Golden Age Festival 2022", "Selección oficial"],
+        ["Indie Shorts Awards New York 2022", "Selección oficial"],
+      ],
+      descripcion: "Kata nunca formó parte de la normalidad que la pandemia amenazaba: «La cuarentena no es nueva para mí, yo viví encerrada toda mi vida». Filmado en las calles vacías de Bogotá durante la cuarentena estricta de 2020, con permisos de prensa y un equipo mínimo. Premiado en numerosos festivales independientes.",
+      lugar: "Bogotá · Con Katalina Ángel",
+      tituloHistoria: "Entrevista con Pablo Flehner",
+      historia: "> «Cuando has vivido encerrada toda tu vida, la cuarentena no es nada nuevo.» Kata Ángel\n\n¿Cómo fue tu acercamiento a la idea?\n\nConocimos el trabajo de Kata Ángel como líder de la comunidad trans hace algún tiempo. Pero fue durante la emergencia sanitaria por Covid-19 que vimos cómo, semana a semana, ellas, Kata y la Red Comunitaria Trans, presentaban alguna denuncia por el abuso de poder de la policía o por la violencia institucional y sistemática de la que son víctimas. A partir de ahí le propusimos a Kata una serie de entrevistas. Esas charlas fueron muy duras y a la vez emocionantes: cada relato partía de una tragedia que ellas transformaban en una historia de superación. De ahí salió el guion.\n\n¿Cuáles fueron los retos para filmar el corto?\n\nSe filmó enteramente durante los meses de cuarentena estricta de 2020. Salimos a la calle con permisos de prensa a grabar las calles desiertas mientras la vida pasaba en el interior de los apartamentos. En paralelo, Kata nos contaba lo difícil que era transitar la pandemia para ella y sus amigas: sobrevivir a una cuarentena cuando vivís al día y no tenés ninguna ayuda. Salimos con un equipo extremadamente reducido, casi del mismo modo que lo hacen las chicas trans que se dedican a la prostitución: ocultándonos de la persecución de la policía.\n\n¿Cuál fue la lección más importante?\n\nLa fuerza y la valentía de cada una de las personas de la comunidad trans. Cuando Kata dice «yo viví encerrada toda mi vida», interpretamos rápidamente que hablaba de su cuerpo. Pero nos estaba hablando de otra cosa: de vivir encerrada en una sociedad patriarcal, religiosa y represora de toda manifestación ajena al poder establecido. También aprendimos que el arte es una herramienta fundamental para salir adelante.\n\nKata Ángel nació en Bogotá y lidera proyectos comunitarios por los derechos de las personas transgénero. Es actriz, modelo, cantante y la voz de una banda de punk, y subdirectora de la Red Comunitaria Trans.",
+      galeria: ["img/4b5dcb416b01.webp", "img/4a9a4b7323f0.webp", "img/39bfbe6e86db.webp", "img/dd85b432f93c.webp"],
+      galeriaCompleta: true,
+      tema: { fondo: "#f4a3c8", texto: "#0a0a0a" }, // colores del panel, como el press kit
+      afiche: true,
+      enlace: "https://vimeo.com/500262563/83955ecc60", textoEnlace: "Ver el corto",
+      imagen: "img/c78135ae19b9.webp" },
+  ],
+
+  // Lista debajo de las películas, en la sección Cine
+  cineExtra: [],
+
+  // Texto corto arriba de los cursos
+  cursosFrase: "Enseñar es la forma en que hoy sigo aprendiendo.",
+  cursosTexto: [
+    "Por mi vida pasaron muchos maestros que despertaron mi vocación. Después de años de trabajo profesional, me animé a devolver algo de lo que recibí. Hace cuatro años doy cursos y talleres, y volver a estudiar para transmitir me obligó a entender lo que sabía de otra manera.",
+    "En mis clases trabajamos dos cosas que la profesión pide todos los días: pensamiento crítico para sostenerse frente a la adversidad, y una presencia alerta, con los sentidos afinados, para actuar y para dirigir.",
+  ],
+  docencia: "Doy clases de actuación frente a cámara y dirección de actores en ENACC, Congo Films, La Puerta Abierta y Escuela Charlot.",
+
+  // Página completa del curso Actuando para la cámara (se abre desde su tarjeta)
+  cursoCamara: {
+    "titulo": "Actuando para la cámara",
+    "subtitulo": "Un curso presencial en Bogotá, corto y concreto, que termina en un rodaje real. Cuatro encuentros de lunes a jueves y un set el fin de semana, con cámara, luces y sonido para rodar escenas dirigidas por mí.",
+    "boton": "Quiero más información",
+    "mensaje": "Hola Pablo, quiero más información sobre el curso Actuando para la cámara",
+    "miedosTitulo": "Lo que se siente frente a una cámara",
+    "miedosBajada": "Casi todos los actores pasan por esto, y todo tiene solución. En el curso lo trabajamos uno por uno, frente a una cámara de verdad.",
+    "miedos": [
+      [
+        "Me vi grabado y no me reconocí",
+        "Lo que se siente por dentro no siempre es lo que la cámara registra. Aprendemos a calibrar las dos cosas: grabar, mirar en el monitor, ajustar y volver a probar hasta que lo que se vive sea lo que se ve."
+      ],
+      [
+        "Me dijeron que soy muy teatral",
+        "No se trata de hacer menos. Se trata de saber desde dónde mira la cámara. Venir del teatro es una base enorme; solo falta aprender a medir la energía según el plano y el lente."
+      ],
+      [
+        "No sé qué hacer con las manos",
+        "En cámara, cada movimiento dice algo. Trabajamos la quietud con sentido: moverse con un motivo, en el momento justo, y dejar de hacer cosas «por las dudas»."
+      ],
+      [
+        "Dicen acción y me quedo en blanco",
+        "Los nervios no desaparecen, pero se pueden usar. Entrenamos a poner la atención afuera, en el compañero y en la escena, para que el cuerpo deje de jugar en contra."
+      ],
+      [
+        "Cuando no tengo texto, no sé qué hacer",
+        "El plano más poderoso muchas veces es el de quien escucha. Dejamos de esperar el pie para escuchar de verdad, dejarse afectar y responder desde ahí."
+      ],
+      [
+        "Me preparé tanto que no estuve",
+        "La preparación puede volverse un escudo. Con herramientas de Meisner, aprendemos a llegar preparados y, cuando dicen acción, soltar para estar presentes."
+      ],
+      [
+        "En la toma ocho ya no siento nada",
+        "En cine una escena se repite muchas veces, de lo abierto a lo cerrado. Aprendemos a dosificar, a guardar lo más fino para el primer plano y a encontrar algo vivo en cada toma."
+      ],
+      [
+        "No tengo material para mi reel",
+        "Sin reel no hay casting, y sin casting no hay reel. Por eso el curso termina en un rodaje real: cada participante rueda sus escenas y se lleva todas sus tomas."
+      ]
+    ],
+    "temasTitulo": "Herramientas concretas, probadas en cámara",
+    "temasBajada": "Cada clase pasa por la cámara: se graba, se mira en el monitor y se vuelve a probar. Todo apunta al día de rodaje.",
+    "temas": [
+      [
+        "Teatro y cámara: dos lenguajes",
+        "En el teatro, el público está lejos. En cine, está a centímetros de la cara. Entendemos qué cambia, qué se conserva y por qué la formación teatral es una ventaja cuando se aprende a traducirla."
+      ],
+      [
+        "Lentes, planos y energía",
+        "El mismo gesto se ve distinto en un 50 mm y en un 150 mm. Aprendemos cómo funciona cada lente y cada plano para saber cuánta energía dar en cada toma, como lo hace un actor profesional en el set."
+      ],
+      [
+        "Escuchar y reaccionar",
+        "Ejercicios en pareja para dejar de esperar el pie y empezar a escuchar de verdad. Recibir lo que dice el otro, dejarse afectar y responder. Ahí es donde la cámara encuentra al actor."
+      ],
+      [
+        "Cuerpo, quietud y continuidad",
+        "Qué hacer con las manos, cuándo moverse y cuándo no. Por qué el actor preciso es el que el editor elige, y cómo mantener la continuidad sin perder la vida de la escena."
+      ],
+      [
+        "La mirada",
+        "Los ojos son lo primero que lee la cámara. Dónde mirar, cómo pensar con los ojos y cómo usar el parpadeo y la quietud de la mirada a favor de la escena."
+      ],
+      [
+        "La escena: de la preparación al set",
+        "Hechos dados, objetivos y verbos de acción para entender qué necesita el personaje. Preparamos las escenas del rodaje a fondo para después poder soltarlas."
+      ],
+      [
+        "Desármate: actuar hacia afuera",
+        "El eje del curso. Con herramientas de la técnica Meisner, entrenamos estar presentes y permeables a lo que pasa en la escena, en lugar de ejecutar lo que se ensayó."
+      ]
+    ],
+    "rodajeTitulo": "Un momento frente a cámara para cada participante",
+    "rodaje": "El curso termina en un set de verdad, con equipo técnico. Cada participante rueda sus escenas, en pareja o en monólogo, elegidas de cine y series según su experiencia, y dirigidas personalmente por mí. Al final se lleva todas sus tomas en bruto para editar y sumar a su reel.",
+    "paraQuien": [
+      "Para quien viene del teatro y quiere aprender el lenguaje de la cámara.",
+      "Para quien está empezando y busca herramientas prácticas desde el primer día.",
+      "Para quien se presenta a castings y self-tapes y quiere llegar mejor preparado.",
+      "Para quien necesita material de calidad para armar o renovar su reel."
+    ],
+    "datos": [
+      "Presencial, en Bogotá.",
+      "4 encuentros de 3 horas, de lunes a jueves.",
+      "Rodaje en set con equipo técnico, el fin de semana.",
+      "16 cupos.",
+      "Febrero de 2027. Fechas por confirmar."
+    ],
+    "finalTitulo": "Hay 16 lugares",
+    "finalTexto": "Para conocer las fechas, el valor y cómo inscribirte, escribime por WhatsApp.",
+    "finalBoton": "Escribime",
+    "miedosCortos": [1, 0, 7, 5],
+    "imagen": "img/eb4b0e7e111d.webp",
+    "galeria": ["img/c7e7d1aa60a1.webp", "img/86d88673ba6c.webp"]
+  },
+
+  cursos: [
+    { etiqueta: "Febrero 2027", titulo: "Actuando para la cámara", pagina: "camara",
+      descripcion: "Un curso presencial en Bogotá, corto y concreto, que termina en un rodaje real. Cuatro encuentros de lunes a jueves y un rodaje en set el fin de semana.",
+      modalidad: "Presencial, en Bogotá", duracion: "4 encuentros de 3 horas, de lunes a jueves + rodaje el fin de semana",
+      cupo: "16 cupos", cuando: "Febrero de 2027. Fechas por confirmar" },
+    { etiqueta: "Workshop", titulo: "Dirección de actores",
+      descripcion: "¿Cuántas veces te enfrentaste a una escena sin saber cómo destrabar una actuación? Un workshop teórico-práctico e intensivo para directores que quieren conseguir las mejores interpretaciones en cine y teatro. Incluye trabajo corporal con el método Feldenkrais.",
+      temas: [
+        "Aprender a leer: análisis del texto dramático, lo evidente y lo que subyace en la escena",
+        "Aprender a ver: definir un punto de vista desde lo que necesita la historia",
+        "Despojarnos y percibir: conectar con la escena desde los sentidos",
+        "Conducir: generar confianza y apertura en el actor, y destrabar escenas bloqueadas",
+      ],
+      modalidad: "Presencial · teórico-práctico", duracion: "Intensivo · 4 módulos",
+      cuando: "Próxima edición a confirmar" },
+  ],
+
+  redes: [
+    { nombre: "Instagram", url: "https://instagram.com/pabloflehner" },
+    { nombre: "IMDb", url: "https://www.imdb.com/name/nm2287884/" },
+    { nombre: "WhatsApp", url: "https://wa.me/573112363104" },
+  ],
+};
+/* ======================= FIN DE LO EDITABLE ======================= */
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+/* Nombres propios que no se cortan al final de una línea */
+const NOMBRES = ["Pablo Flehner", "Javier Daulte", "Philipp Löhle", "Igor Bauersima", "Teatro Charlot", "Maldita Vanidad", "Diana Ángel", "Juan Camilo Prada", "Katalina Ángel", "Kata Ángel", "Cannes Lions", "New York Festivals", "Akira Cine", "Mario Laserna", "Claustro Comfama", "El Ojo de Iberoamérica", "Caída libre", "Una idiotez", "Fin del miedo", "Buenos Aires", "León de Plata"];
+const nb = (s) => NOMBRES.reduce((t, n) => t.split(n).join(n.replace(/ /g, "\u00a0")), String(s ?? ""));
+
+/* Portada: usa DATOS.portada o, si está vacío, la primera obra con imagen */
+const heroImg = DATOS.portada || (DATOS.obras.find((o) => o.enPortada) || DATOS.obras.find((o) => o.imagen) || {}).imagen;
+if (heroImg) $("#hero-bg").style.backgroundImage = `url("${heroImg}")`;
+
+/* Link de WhatsApp con el mensaje ya escrito */
+const waLink = (msg) => esc("https://wa.me/" + String(DATOS.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg || ""));
+
+/* Obra destacada en la portada */
+const d = DATOS.destacado;
+if (d && d.titulo) {
+  $("#feature").innerHTML = `
+    ${d.etiqueta ? `<span class="tag">${esc(d.etiqueta)}</span>` : ""}
+    <h2>${esc(d.titulo)}</h2>
+    ${d.texto ? `<p>${esc(d.texto)}</p>` : ""}
+    <div class="links">
+      ${d.boletas ? `<a class="more" href="${esc(d.boletas)}" target="_blank" rel="noopener">Comprar entradas →</a>` : `<span class="soon">Entradas a la venta muy pronto</span>`}
+      ${d.enlace ? `<a class="more" href="${esc(d.enlace)}"${d.historia ? ` data-open-story="${esc(d.historia)}"` : ""}>${esc(d.textoEnlace || "Ver más")} →</a>` : ""}
+      ${d.pedirDossier ? `<a class="more" href="${waLink(d.pedirDossier)}" target="_blank" rel="noopener">Pedí el dossier →</a>` : ""}
+    </div>`;
+} else $("#feature").remove();
+
+/* Frase grande: las palabras entre *asteriscos* salen en gris */
+$("#statement").innerHTML = esc(DATOS.bio).replace(/\*(.+?)\*/g, '<span class="g">$1</span>');
+
+/* Sobre mí */
+$("#about-text").innerHTML = [DATOS.bioSigue, ...(DATOS.sobreMi || [])].filter(Boolean).map((p) => `<p>${esc(nb(p))}</p>`).join("");
+if (DATOS.foto) $("#about-photo").style.backgroundImage = `url("${DATOS.foto}")`;
+else { $("#about-photo").remove(); $("#about-grid").classList.add("no-photo"); }
+
+$("#email-link").textContent = DATOS.email;
+$("#email-link").href = "mailto:" + DATOS.email;
+if (DATOS.whatsapp) { $("#wa-link").textContent = DATOS.whatsapp; $("#wa-link").href = "https://wa.me/" + DATOS.whatsapp.replace(/\D/g, ""); }
+else $("#wa-link").remove();
+$("#year").textContent = new Date().getFullYear();
+
+/* Si el link es un video de Vimeo, se ve en una ventana dentro de la página */
+const vimeoPlayer = (url) => {
+  const m = String(url || "").match(/vimeo\.com\/(\d+)(?:\/([0-9a-f]+))?/);
+  return m ? `https://player.vimeo.com/video/${m[1]}?autoplay=1${m[2] ? "&h=" + m[2] : ""}` : "";
+};
+const watchHTML = (o) => {
+  if (!o.textoEnlace) return "";
+  if (!o.enlace) return ""; // sin link todavía: no se muestra
+  const player = vimeoPlayer(o.enlace);
+  return player
+    ? `<button class="watch" type="button" data-video="${esc(player)}">${esc(o.textoEnlace)} →</button>`
+    : `<a class="watch" href="${esc(o.enlace)}" target="_blank" rel="noopener">${esc(o.textoEnlace)} →</a>`;
+};
+/* Historia del montaje + fotos, debajo de cada obra */
+const storyHTML = (o) => {
+  const pics = o.galeria || [];
+  const paras = String(o.historia || "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+  if (!paras.length && !pics.length) return "";
+  const para = (t) => t.startsWith("¿") && t.endsWith("?") ? `<p class="q">${esc(t)}</p>`
+    : t.startsWith(">") ? `<p class="quote">${esc(t.slice(1).trim())}</p>` : `<p>${esc(nb(t))}</p>`;
+  const text = paras.length ? `<div class="text"><span class="kicker">${esc(o.tituloHistoria || "El montaje")}</span>${paras.map(para).join("")}</div>` : "";
+  const gal = pics.length ? `<div class="pics${o.galeriaCompleta ? " full" : ""}">${pics.map((g) => `<img src="${esc(g)}" alt="${esc(o.titulo)}">`).join("")}</div>` : "";
+  return `<div class="story${text && gal && !o.galeriaCompleta ? "" : " solo"}">${text}${gal}</div>`;
+};
+/* En la grilla se muestra el afiche (si hay); en la historia, la foto */
+const tileImg = (o) => typeof o.afiche === "string" ? o.afiche : o.imagen;
+const leadImg = (o) => o.imagen || (typeof o.afiche === "string" ? o.afiche : "");
+const hasStory = (o) => !!(o.descripcion || String(o.historia || "").trim() || (o.galeria || []).length);
+const STORIES = {};
+const tileHTML = (o, i, key) => {
+  const id = key + i;
+  if (hasStory(o)) STORIES[id] = o;
+  return `
+  <article class="tile reveal" tabindex="0"${hasStory(o) ? ` data-story="${id}"` : ""}>
+    <div class="media${tileImg(o) && o.afiche ? " poster" : ""}">
+      ${tileImg(o) ? `<img loading="lazy" src="${esc(tileImg(o))}" alt="${esc(o.titulo)}"${o.posicionImagen ? ` style="object-position:${esc(o.posicionImagen)}"` : ""}>` : `<div class="solid">${esc(o.titulo)}</div>`}
+      <div class="over">
+        <p>${esc(nb(o.descripcion))}</p>
+        <div class="who">${esc(o.lugar)}</div>
+        ${watchHTML(o)}
+      </div>
+    </div>
+    <div class="cap"><h3>${esc(o.titulo)}</h3><span>${esc(o.anio)} · ${esc(o.tipo)}</span>${o.enCard ? `<b class="en-card">${esc(o.enCard)}</b>` : ""}${hasStory(o) ? `<button class="btn more-btn" type="button">${String(o.historia || "").trim() ? "Ver la historia" : "Ver la ficha"} →</button>` : ""}</div>
+  </article>`;
+};
+$("#works").innerHTML = DATOS.obras.map((o, i) => tileHTML(o, i, "t")).join("");
+$("#works").insertAdjacentHTML("beforeend", (DATOS.cine || []).map((o, i) => tileHTML(o, i, "c")).join(""));
+$("#docencia").textContent = DATOS.docencia || "";
+$("#cursos-frase").textContent = DATOS.cursosFrase || "";
+$("#cursos-texto").innerHTML = (DATOS.cursosTexto || []).map((t) => `<p>${esc(nb(t))}</p>`).join("");
+
+
+$("#courses").innerHTML = DATOS.cursos.map((c) => `
+  <article class="course reveal">
+    <span class="tag">${esc(c.etiqueta)}</span>
+    <h3>${esc(c.titulo)}</h3>
+    <p>${esc(c.descripcion)}</p>
+    ${(c.temas || []).length ? `<ol class="temas">${c.temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+    <dl>
+      <dt>Modalidad</dt><dd>${esc(c.modalidad)}</dd>
+      <dt>Duración</dt><dd>${esc(c.duracion)}</dd>
+      <dt>Cuándo</dt><dd>${esc(c.cuando)}</dd>
+      ${c.cupo ? `<dt>Cupo</dt><dd>${esc(c.cupo)}</dd>` : ""}
+    </dl>
+    ${c.pagina ? `<div class="course-btns"><button class="btn" type="button" data-open-course="${esc(c.pagina)}">Ver el curso</button><a class="btn ghost" href="${waLink(DATOS.cursoCamara.mensaje)}" target="_blank" rel="noopener">${esc(DATOS.cursoCamara.boton)}</a></div>`
+      : `<a class="btn" href="mailto:${esc(DATOS.email)}?subject=${encodeURIComponent("Próxima edición: " + c.titulo)}">Avisame de la próxima edición</a>`}
+  </article>`).join("");
+
+$("#socials").innerHTML = DATOS.redes.map((r) =>
+  `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join("");
+
+/* Menú en celular */
+const drawer = $(".drawer");
+const toggle = (open) => { drawer.classList.toggle("open", open); drawer.setAttribute("aria-hidden", !open); };
+$(".burger").addEventListener("click", () => toggle(true));
+$(".drawer .close").addEventListener("click", () => toggle(false));
+drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
+
+/* Copiar email */
+const toast = $("#toast");
+let toastTimer;
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(DATOS.email);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = DATOS.email; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+}
+document.querySelectorAll(".copy-email").forEach((b) => b.addEventListener("click", copyEmail));
+
+/* Ventana de video */
+const modal = $("#video-modal"), frame = $("#video-frame");
+const openVideo = (src) => {
+  frame.innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+};
+const closeVideo = () => { frame.innerHTML = ""; modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
+document.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.video)));
+modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest(".close-video")) closeVideo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideo(); });
+
+/* Panel con la historia de cada obra */
+const panel = $("#story-panel"), panelInner = $("#story-inner");
+const openStory = (id) => {
+  const o = STORIES[id]; if (!o) return;
+  panelInner.innerHTML = `
+    <h2>${esc(o.titulo)}</h2>
+    <div class="meta">${esc(o.anio)} · ${esc(o.tipo)}<br>${esc(o.lugar)}</div>
+    ${leadImg(o) ? `<img class="lead${o.afiche === true || !o.imagen ? " afiche" : ""}" src="${esc(leadImg(o))}" alt="${esc(o.titulo)}">` : ""}
+    <p class="summary">${esc(nb(o.descripcion))}</p>
+    ${(o.cifras || []).length ? `<div class="cifras">${o.cifras.map((c) => `<div><b>${esc(c.n)}</b><span>${esc(c.t)}</span></div>`).join("")}</div>` : ""}
+    ${(o.premios || []).length ? `<div class="premios"><span class="kicker">Festivales</span><ul>${o.premios.map(([f, c]) => `<li><b>${esc(f)}</b><span>${esc(c)}</span></li>`).join("")}</ul></div>` : ""}
+    ${(o.reels || []).length ? `<div class="reels"><span class="kicker">Videos</span>${o.reels.map((u) => { const m = String(u).match(/instagram\.com\/(?:reel|p)\/([\w-]+)/); return m ? `<iframe src="https://www.instagram.com/reel/${m[1]}/embed/" loading="lazy" allowtransparency="true" allow="encrypted-media" title="Video de ${esc(o.titulo)}"></iframe>` : ""; }).join("")}</div>` : ""}
+    ${(o.prensa || []).length ? `<div class="prensa"><span class="kicker">Prensa</span>${o.prensa.map((q) => `<blockquote><p>«${esc(q.cita)}»</p><cite>${esc(q.medio)}</cite></blockquote>`).join("")}${o.prensaMedios ? `<p class="medios">${esc(o.prensaMedios)}</p>` : ""}</div>` : ""}
+    ${storyHTML(o)}
+    <div style="margin-top:28px">${watchHTML(o)}</div>
+    ${o.gira || o.pedirDossier ? `<div class="gira"><span class="kicker">Para llevarla a tu sala</span>${o.gira ? `<p>${esc(nb(o.gira))}</p>` : ""}${o.pedirDossier && DATOS.whatsapp ? `<a class="btn" href="${waLink(o.pedirDossier)}" target="_blank" rel="noopener">${esc(o.textoPedir || "Pedí el dossier por WhatsApp")}</a>` : ""}</div>` : ""}`;
+  panelInner.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.video)));
+  panel.style.background = (o.tema && o.tema.fondo) || "";
+  panel.style.color = (o.tema && o.tema.texto) || "";
+  panel.classList.toggle("tema", !!o.tema);
+  panel.scrollTop = 0; panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+};
+/* Página del curso, en el mismo panel */
+const cursoHTML = (c) => {
+  const wa = (t) => `<a class="btn" href="${waLink(c.mensaje)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const miedos = (c.miedosCortos || c.miedos.map((_, i) => i)).map((i) => c.miedos[i]);
+  return `<div class="curso">
+    <h2>${esc(c.titulo)}</h2>
+    <div class="meta">Curso · Febrero 2027<br>Presencial, en Bogotá</div>
+    ${c.imagen ? `<img class="lead" src="${esc(c.imagen)}" alt="Pablo Flehner en un rodaje">` : ""}
+    <p class="summary">${esc(nb(c.subtitulo))}</p>
+    <div class="cifras"><div><b>4 encuentros</b><span>de 3 horas, de lunes a jueves</span></div><div><b>1 rodaje</b><span>en set el fin de semana, con cámara, luces, sonido y equipo técnico</span></div><div><b>16 cupos</b><span>Febrero de 2027. Fechas por confirmar</span></div></div>
+    <div class="miedos-k"><span class="kicker">${esc(c.miedosTitulo)}</span>
+      <div class="miedos">${miedos.map(([t, d]) => `<div><b>«${esc(t)}»</b><p>${esc(d)}</p></div>`).join("")}</div></div>
+    <div class="story">
+      <div class="text"><span class="kicker">En el curso</span>
+        <ol class="temas-cortos">${c.temas.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ol>
+        <p class="rodaje-p">${esc(nb(c.rodaje))}</p></div>
+      ${(c.galeria || []).length ? `<div class="pics">${c.galeria.map((g) => `<img src="${esc(g)}" alt="Pablo Flehner dirigiendo en un rodaje">`).join("")}</div>` : ""}
+    </div>
+    <div class="gira"><span class="kicker">Para quién es</span>
+      <ul class="quien">${c.paraQuien.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p><b>${esc(c.finalTitulo)}.</b> ${esc(c.finalTexto)}</p>${wa(c.finalBoton)}</div>
+  </div>`;
+};
+const openCourse = () => {
+  panelInner.innerHTML = cursoHTML(DATOS.cursoCamara);
+  panel.style.background = ""; panel.style.color = ""; panel.classList.remove("tema");
+  panel.scrollTop = 0; panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+};
+document.querySelectorAll("[data-open-course]").forEach((b) => b.addEventListener("click", openCourse));
+const closeStory = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+/* La ficha se abre solo con un clic o toque intencional: si el dedo o el mouse
+   se movió (deslizar para bajar), si fue largo, o si la página se estaba moviendo, no se abre. */
+let lastScroll = 0, down = null;
+window.addEventListener("scroll", () => { lastScroll = Date.now(); }, { passive: true });
+document.querySelectorAll(".tile[data-story]").forEach((t) => {
+  t.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: Date.now(), y0: window.scrollY }; });
+  t.addEventListener("click", (e) => {
+    if (e.target.closest("[data-video], a")) return;
+    if (e.target.closest(".more-btn")) { down = null; openStory(t.dataset.story); return; }
+    const d = down; down = null;
+    if (!d) return; // clic sin puntero real (p. ej. generado por un script): no abre
+    const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Math.abs(window.scrollY - d.y0) > 4;
+    if (moved || Date.now() - d.t > 700 || d.t - lastScroll < 120) return;
+    openStory(t.dataset.story);
+  });
+  t.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === t) openStory(t.dataset.story); });
+});
+$(".close-story").addEventListener("click", closeStory);
+document.querySelectorAll("[data-open-story]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openStory(a.dataset.openStory); }));
+window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("open")) closeStory(); }, true);
+
+/* Menú: cambia de estilo al salir de la portada */
+const header = $("header.top"), hero = $("#inicio");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* Animación al hacer scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
