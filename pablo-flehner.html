@@ -142,7 +142,7 @@
   .story-panel.open { transform: none; visibility: visible; }
   .story-panel .inner { max-width: 1200px; margin: 0 auto; padding: 40px var(--pad) 90px; }
   .story-panel .story-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 18px var(--pad); background: inherit; border-bottom: 1px solid rgba(0,0,0,.08); }
-  .story-panel .close-story { font: 700 .78rem var(--font); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 2px solid currentColor; padding: 0 0 3px; color: inherit; cursor: pointer; }
+  .story-panel .close-story { font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 2px solid currentColor; padding: 0 0 3px; color: inherit; cursor: pointer; }
   .story-panel .close-story:hover { opacity: .6; }
   .story-panel h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
   .story-panel .meta { margin: 14px 0 28px; color: var(--grey); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -176,11 +176,11 @@
 
   /* Enlace a video dentro de una obra */
   /* Un solo estilo para todos los enlaces de texto: MAYÚSCULAS + subrayado + flecha */
-  .tile .watch, .hero .feature a.more, .tile .cap .more-link, .story-panel .watch {
-    display: inline-block; font: 700 .78rem var(--font); letter-spacing: .12em; text-transform: uppercase;
+  .tile .watch, .hero .feature a.more, .story-panel .watch {
+    display: inline-block; font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase;
     border: 0; border-bottom: 2px solid currentColor; padding: 0 0 3px; background: none; color: inherit; cursor: pointer; }
   .tile .watch { margin-top: 10px; }
-  .tile .watch:hover, .hero .feature a.more:hover, .tile:hover .cap .more-link { opacity: .6; }
+  .tile .watch:hover, .hero .feature a.more:hover { opacity: .6; }
   .tile .soon { display: inline-block; margin-top: 10px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 
   /* Ventana para ver videos sin salir de la página */
@@ -208,8 +208,8 @@
   /* ---------- Botones ---------- */
   .btn {
     display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
-    padding: 15px 26px; border: 2px solid var(--black); background: var(--black); color: #fff;
-    font: 700 .8rem var(--font); letter-spacing: .12em; text-transform: uppercase;
+    padding: 18px 30px; border: 2px solid var(--black); background: var(--black); color: #fff;
+    font: 700 .9rem var(--font); letter-spacing: .12em; text-transform: uppercase;
     transition: background .2s, color .2s;
   }
   .btn:hover { background: transparent; color: var(--black); }
@@ -238,8 +238,10 @@
   /* Todos los afiches a la misma altura (5:7), centrados arriba */
   .tile .media img { object-position: center top; }
   .tile { cursor: pointer; }
-  .tile .cap .more-link { margin-top: auto; padding-top: 14px; align-self: flex-start; border-bottom: 0; }
-  .tile .cap .more-link span { border-bottom: 2px solid currentColor; padding-bottom: 3px; }
+  .tile .cap .more-btn { margin-top: auto; align-self: flex-start; }
+  .tile .cap > :has(+ .more-btn) { margin-bottom: 18px; }
+  .tile:hover .cap .more-btn { background: transparent; color: var(--black); }
+  @media (max-width: 760px) { .tile .cap .more-btn { align-self: stretch; justify-content: center; } }
   .tile .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; }
   .tile:hover .media img { transform: scale(1.04); }
   .tile .solid {
@@ -795,7 +797,7 @@ const tileHTML = (o, i, key) => {
         ${watchHTML(o)}
       </div>
     </div>
-    <div class="cap"><h3>${esc(o.titulo)}</h3><span>${esc(o.anio)} · ${esc(o.tipo)}</span>${o.enCard ? `<b class="en-card">${esc(o.enCard)}</b>` : ""}${hasStory(o) ? `<span class="more-link"><span>${String(o.historia || "").trim() ? "Ver la historia" : "Ver la ficha"} →</span></span>` : ""}</div>
+    <div class="cap"><h3>${esc(o.titulo)}</h3><span>${esc(o.anio)} · ${esc(o.tipo)}</span>${o.enCard ? `<b class="en-card">${esc(o.enCard)}</b>` : ""}${hasStory(o) ? `<button class="btn more-btn" type="button">${String(o.historia || "").trim() ? "Ver la historia" : "Ver la ficha"} →</button>` : ""}</div>
   </article>`;
 };
 $("#works").innerHTML = DATOS.obras.map((o, i) => tileHTML(o, i, "t")).join("");
@@ -921,10 +923,11 @@ document.querySelectorAll(".tile[data-story]").forEach((t) => {
   t.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: Date.now(), y0: window.scrollY }; });
   t.addEventListener("click", (e) => {
     if (e.target.closest("[data-video], a")) return;
+    if (e.target.closest(".more-btn")) { down = null; openStory(t.dataset.story); return; }
     const d = down; down = null;
     if (!d) return; // clic sin puntero real (p. ej. generado por un script): no abre
     const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || Math.abs(window.scrollY - d.y0) > 4;
-    if (moved || Date.now() - d.t > 700 || d.t - lastScroll < 250) return;
+    if (moved || Date.now() - d.t > 700 || d.t - lastScroll < 120) return;
     openStory(t.dataset.story);
   });
   t.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === t) openStory(t.dataset.story); });
